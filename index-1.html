@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Managal's Official Song App</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:420px;
+    background:#111;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.title{
+    font-size:32px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+audio{
+    width:100%;
+    margin-bottom:20px;
+}
+
+.song{
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:8px;
+    cursor:pointer;
+    background:#1e1e1e;
+}
+
+.song:hover{
+    background:#333;
+}
+
+.active{
+    background:#4CAF50;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+🎧 Managal's Official Song App
+</div>
+
+<audio id="player" controls></audio>
+
+<div id="playlist"></div>
+
+</div>
+
+<script>
+
+// SIMPLE SONG API
+const songs = [
+{
+name: "Calm Song",
+url: "https://res.cloudinary.com/dchcvgdh0/video/upload/v1772798130/calm.mp3_zyjupa.m4a"
+},
+{
+name: "Song 1",
+url: "https://res.cloudinary.com/dchcvgdh0/video/upload/v1772799075/sng1_gqtxme.m4a"
+},
+{
+name: "Song 2",
+url: "https://res.cloudinary.com/dchcvgdh0/video/upload/v1772799074/sng2_fk9hhn.m4a"
+},
+{
+name: "Song 3",
+url: "https://res.cloudinary.com/dchcvgdh0/video/upload/v1772799074/sng3_rnmxvm.m4a"
+},
+{
+name: "Song 4",
+url: "https://res.cloudinary.com/dchcvgdh0/video/upload/v1772799079/sng4_kafong.m4a"
+}
+];
+
+const player = document.getElementById("player");
+const playlist = document.getElementById("playlist");
+
+// CREATE PLAYLIST UI
+songs.forEach((song,index)=>{
+    const div = document.createElement("div");
+    div.classList.add("song");
+    div.innerText = song.name;
+
+    div.onclick = ()=>{
+        player.src = song.url;
+        player.play();
+
+        document.querySelectorAll(".song").forEach(s=>s.classList.remove("active"));
+        div.classList.add("active");
+    };
+
+    playlist.appendChild(div);
+});
+
+// load first song
+player.src = songs[0].url;
+
+</script>
+
+</body>
+</html>
